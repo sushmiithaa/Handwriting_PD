@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %} 
+
+{% block content %} 
+<!-- <h1 class="display-3">Welcome back</h1>
+<br>
+<a class="btn btn-dark btn-lg btn-block" href="/draw" role="button" id="home_draw">Draw the shape</a>
+<br>
+<a class="btn btn-dark btn-lg btn-block" href="/upload" role="button" id="home_upload">Upload an image</a> -->
+<!-- <div class="main-container shadow-sm">
+  <div class="row mt-2">
+    <div class="col-lg-7 mb-lg-0 ">
+      <div class="card " style="border-radius: 20px;;
+      border-width: 2.5px;">
+        <div class="card-body p-2">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="d-flex flex-column h-90"> -->
+                <!-- <p class="mb-1 pt-2 text-bold">Built by developers</p> -->
+                <!-- <h5 class="font-weight-bolder">Your last test result shows that you might have {{last_result}} stage Parkinson's Disease</h5>
+                <p class="mb-5">Have you been consistently getting such results?</p>
+                <a class="text-body text-sm font-weight-bold mb-0 icon-move-right mt-auto" href="/history">
+                  View History
+                  <i class="fa fa-fw fa-arrow-right text-sm ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-5 ms-auto text-center mt-5 mt-lg-0"> -->
+              <!-- <div class="bg-gradient-primary border-radius-lg h-100"> -->
+                <!-- <img src="../assets/img/shapes/waves-white.svg" class="position-absolute h-100 w-50 top-0 d-lg-block d-none" alt="waves"> -->
+                <!-- <div class="position-relative d-flex align-items-center justify-content-center h-100"> -->
+                  <!-- <img class="w-100 position-relative z-index-2 pt-1 h-100" src="data:image/png;base64,{{ last_image }}" alt="rocket" style="padding-bottom: 4px;"> -->
+                <!-- </div>
+              </div> -->
+            <!-- </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <div class="col-lg-5">
+    <div class="card h-100 p-3" style="border-radius: 20px;background-color: #3A1078">
+      <div class="overflow-hidden position-relative border-radius-lg bg-cover h-100">
+        <span class="mask bg-gradient-dark"></span>
+        <div class="card-body position-relative z-index-1 d-flex flex-column h-100 p-3">
+          <h5 class="text-white font-weight-bolder mb-4 pt-2" style="font-size: 40px;">Welcome back {{ user.fullName }}</h5>
+          <p class="text-white" style="font-size: 20px;">What would you like to do today ?</p> -->
+          <!-- <a class="text-white text-sm font-weight-bold mb-0 icon-move-right mt-auto" href="javascript:;">
+            Read More
+            <i class="fas fa-arrow-right text-sm ms-1" aria-hidden="true"></i> -->
+          <!-- </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-2">
+  <div class="col-lg-5 mb-lg-0 mb-4">
+    <div class="card z-index-2" style="border-radius: 20px;
+    border-width: 2.5px;">
+      <div class="card-body p-3">
+        <div class="bg-gradient-dark border-radius-lg py-3 pe-1 mb-3"> -->
+          <!-- <div class="chart"> -->
+            <!-- <img src="static/images/girl_drawing.jpg" style="border-radius: 20px;
+           width: 300px;"> -->
+          <!-- </div> -->
+        <!-- </div>
+        <h6 class="ms-1 mt-2 mb-0" style="font-size: 20px;"><bold>Take Another Test?</bold></h6>
+        <p class="text-sm ms-2"> Trace the outline provided or upload an image to get instant results</p>
+        <div class="container border-radius-lg">
+          <div class="row">
+            <div class="col-6 py-0 ps-0"> -->
+              <!-- <div class="d-flex mb-2" style="margin: auto;"> -->
+                <!-- <button class="btn btn-dark" onclick="location.href='/draw'" style="background-color: #3A1078;">
+                  Draw on canvas</button> -->
+              <!-- </div> -->
+            </div>
+            <div class="col-6 py-0 ps-0" style="margin: auto;">
+              <!-- <div class="d-flex mb-2"> -->
+                <button class="btn btn-dark" onclick="location.href='/upload'" style="background-color: #3A1078;padding-left: 6px;padding-right: 6px;">
+                 Upload an image</button>
+              <!-- </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card z-index-2" style="border-radius: 20px; ;
+    border-width: 2.5px;">
+      <div class="card-header pb-0" style="background-color: #3A1078; color: white;border-top-right-radius: 20px;
+      border-top-left-radius: 20px;">
+        <h6 style="font-size: 25px;">Ready to create a new high score? <i class="fa fa-smile-o"></i></h6>
+        <p class="text-sm">
+          <i class="fa fa-fw fa-smile"></i>
+          <span class="font-weight-bold">Practice to improve your handwriting
+        </p>
+      </div>
+      <button class="btn btn-light" style=
+      "border-bottom-left-radius: 20px;border-bottom-right-radius: 20px;"><div class="card-body p-3">
+        <!-- <div class="chart"> -->
+          <img src="static/images/Picture1.png"
+          style="width:260px;padding-bottom: 25px;">
+        <!-- </div> -->
+      </div></button>
+    </div>
+  </div>
+</div>
+  </div>
+{% endblock %} 

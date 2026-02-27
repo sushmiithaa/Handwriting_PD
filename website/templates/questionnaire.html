@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Questionnaire{% endblock %} 
+
+{% block content %} 
+<form method="POST">	
+    <h1 align = "center" class="display-4">Questionnaire</h2>	
+</br>
+<div class="form-group">
+	<label for="age">Age</label>
+	<input
+	  type="number"
+	  class="form-control"
+	  id="age"
+	  name="age"
+	  placeholder="Enter age"
+	/>
+  </div>
+  <div class="form-group">
+	<label for="gender">Gender</label>
+  </br>
+	<div class="form-check form-check-inline">
+	  <input class="form-check-input" type="radio" name="gender" id="male" value="male" />
+	  <label class="form-check-label" for="male">Male</label>
+	</div>
+	<div class="form-check form-check-inline">
+	  <input class="form-check-input" type="radio" name="gender" id="female" value="female" />
+	  <label class="form-check-label" for="female">Female</label>
+	</div>
+  </div>
+	<table style="width: 100%;">
+		<thead>
+			<th >Questions</th>
+			<th style="text-align: center;">Yes</th>
+			<th style="text-align: center;">No</th>
+			<th style="text-align: center; width: 130px;">Not Sure</th>
+		</thead>
+		<tr>
+			<td >Do you have a family history of PD?</td>
+			{% if questionnaire_history == "yes" %}
+			<td style="text-align: center;"><input type="radio" name="history" value="yes" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="not sure"/></td>
+			{% elif questionnaire_history == "no" %}
+			<td style="text-align: center;"><input type="radio" name="history" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="no" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="not sure"/></td>
+			{% elif questionnaire_history == "not sure" %}
+			<td style="text-align: center;"><input type="radio" name="history" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="not sure" checked/></td>
+			{% else %}
+			<td style="text-align: center;"><input type="radio" name="history" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="history" value="not sure" /></td>
+			{% endif %}
+		</tr>
+		<tr>
+			<td >Do you work with metals?</td>
+			{% if questionnaire_work == "yes" %}
+			<td style="text-align: center;"><input type="radio" name="work" value="yes" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="not sure"/></td>
+			{% elif questionnaire_work == "no" %}
+			<td style="text-align: center;"><input type="radio" name="work" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="no" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="not sure"/></td>
+			{% elif questionnaire_work == "not sure" %}
+			<td style="text-align: center;"><input type="radio" name="work" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="not sure" checked/></td>
+			{% else %}
+			<td style="text-align: center;"><input type="radio" name="work" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="work" value="not sure" /></td>
+			{% endif %}
+		</tr>
+		<tr>
+			<td >Have you lost a sense of smell?</td>
+			{% if questionnaire_smell == "yes" %}
+			<td style="text-align: center;"><input type="radio" name="smell" value="yes" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="no"/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="not sure"/></td>
+			{% elif questionnaire_smell == "no" %}
+			<td style="text-align: center;"><input type="radio" name="smell" value="yes"/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="no" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="not sure"/></td>
+			{% elif questionnaire_smell == "not sure" %}
+			<td style="text-align: center;"><input type="radio" name="smell" value="yes"/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="no"/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="not sure" checked/></td>
+			{% else %}
+			<td style="text-align: center;"><input type="radio" name="smell" value="yes"/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="no"/></td>
+			<td style="text-align: center;"><input type="radio" name="smell" value="not sure" /></td>
+			{% endif %}
+		</tr>
+		<tr>
+			<td >Have you or others noted that you don't swing one arm when walking?</td>
+			{% if questionnaire_swing == "yes" %}
+			<td style="text-align: center;"><input type="radio" name="swing" value="yes" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="no"/></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="not sure"/></td>
+			{% elif questionnaire_swing == "no" %}
+			<td style="text-align: center;"><input type="radio" name="swing" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="no" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="not sure"/></td>
+			{% elif questionnaire_swing == "not sure" %}
+			<td style="text-align: center;"><input type="radio" name="swing" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="no"/></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="not sure" checked/></td>
+			{% else %}
+			<td style="text-align: center;"><input type="radio" name="swing" value="yes" /></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="no"/></td>
+			<td style="text-align: center;"><input type="radio" name="swing" value="not sure"/></td>
+			{% endif %}
+			
+		</tr>
+		<tr>
+			<td >Is your voice softer than it was before?</td>
+			{% if questionnaire_voice == "yes" %}
+			<td style="text-align: center;"><input type="radio" name="voice" value="yes" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="no"/></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="not sure"/></td>
+			{% elif questionnaire_voice == "no" %}
+			<td style="text-align: center;"><input type="radio" name="voice" value="yes"/></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="no" checked/></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="not sure"/></td>
+			{% elif questionnaire_voice == "not sure" %}
+			<td style="text-align: center;"><input type="radio" name="voice" value="yes"/></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="not sure" checked/></td>
+			{% else %}
+			<td style="text-align: center;"><input type="radio" name="voice" value="yes"/></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="no" /></td>
+			<td style="text-align: center;"><input type="radio" name="voice" value="not sure" /></td>
+			{% endif %}
+		</tr>
+	</table>
+</br>
+</br>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock %} 

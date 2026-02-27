@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<body>
+    <div class="container" style="text-align: center;">
+        <h1 class="display-3">Dashboard</h1>
+        <br />
+        <div>
+            <table id="dashboard" class="table table-dark table-striped table-hover" style="width:100%">
+                <thead>
+                    <tr style="border: 1px solid black;">
+                        <th>Name</th>
+                        <th>Image</th>
+                        <th>Result</th>
+                        <th>Datetime</th>
+                        <th>Graph</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for x in snsrtest_text %}
+                    <tr style="border: 1px solid black;">
+                        
+                        <td style="border: 1px solid black;">
+                            {{x['fullName']}}
+                        </td>
+                        <td style="border: 1px solid black;">
+                            <img class="card-img-top img-fluid" src="data:image/png;base64,{{ x['img'] }}" alt="Card image cap" style="width: 200px; height:200px;">
+                        </td>
+                        <td style="border: 1px solid black;">
+                            {{x['sensor_result']}}
+                        </td>
+                        <td style="border: 1px solid black;">
+                            {{x['time_created']}}
+                        </td>
+                        <td style="border: 1px solid black;">
+                            <form method="POST" action="/dashboard">
+                                <button type="submit" name="myButton" class="btn btn-outline-primary" href="/graph" value="{{x['id']}}">Graph</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<script>
+
+$(document).ready(function () {
+    $('#dashboard').DataTable();
+});
+
+</script>
+   
+{% endblock %}

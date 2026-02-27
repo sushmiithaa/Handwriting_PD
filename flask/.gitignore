@@ -1,0 +1,7 @@
+# created by virtualenv automatically
+.pyvenv.cfg
+Lib/site-packages/
+Scripts/
+vs/
+__pycache__/
+.env

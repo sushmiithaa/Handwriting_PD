@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<body>
+    <div class="container" style="text-align: center;">
+        <h1 class="display-3">User List</h1>
+        <br />
+        <div>
+            <table id="list" class="table table-dark table-striped table-hover" style="width:100%">
+                <thead>
+                    <tr style="border: 1px solid black;">
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Results</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for x in userlist_text %}
+                    <tr style="border: 1px solid black;">
+                        
+                        <td style="border: 1px solid black;">
+                            {{x['id']}}
+                        </td>
+                        <td style="border: 1px solid black;">
+                            {{x['fullName']}}
+                        </td>
+                        <td style="border: 1px solid black;">
+                            {{x['email']}}
+                        </td>
+                        <td style="border: 1px solid black;">
+                            <form method="POST" action="/userlist">
+                                <button type="submit" name="myButton" class="btn btn-outline-light" href="/dashboard" value="{{x['id']}}">Go To Results</button>
+                            </form>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<script>
+$(document).ready(function () {
+    $('#list').DataTable();
+});
+
+
+</script>
+   
+{% endblock %}

@@ -1,0 +1,407 @@
+{% extends "base.html" %} <!--use the base template-->
+{% block title %} Handwriting Task {% endblock %} <!--overwrite title-->
+
+{% block content %} 
+<body class="lock-screen">
+<div class="main-container" style="text-align: center;">
+<h3 class="title" >Trace the diagram: </h3>
+<h5 id="counter-display">""</h5>
+
+<div id="retry" class="modal" style="background-color: rgb(0,0,0); background-color: rgba(0,0,0,0.4); ">
+  <div class="modal-content">
+    <p>You are unable to move on to the next round due to insufficient points. Try Again !</p>
+    <button type="button" class= "btn btn-dark"id="try_again">Try Again</button>
+  </div>
+</div>
+
+<form id="practice" method="POST">
+<div id="container">
+  <canvas id="canvas" width="400" height="400"name = "javascript_data" style = "border-style: solid; margin:auto"></canvas>
+</div>
+<br/>
+<div>
+  <button type="button" class="button btn btn-dark" id="next" name="submit_btn">Next</button>
+  <input type="hidden" name="score" id="score" value="" />
+  <button type="button" class="button btn btn-dark" id="clear">Clear</button>
+  <button type="submit" class="button btn btn-dark" id="quit">Quit</button>
+
+
+  </form>
+</div>  
+</body>
+<script>
+
+let canvas
+let context
+let paint
+let clickX = []
+let clickY = []
+let clickDrag = []
+let pixels
+var colour
+var counter = 500;
+var background;
+var new_counter;
+var imagePixels;
+var pixelAmount;
+var finalPixelAmount;
+var taskComplete = false;
+
+function startCanvas(picture) {
+    canvas = document.getElementById("canvas")
+    context = canvas.getContext("2d")
+    // image = document.getElementById("img")
+    // context.drawImage(image, 0, 0, 224, 224); 
+    background = new Image();
+    background.src = picture
+    background.onload = function(){
+        context.drawImage(background,0,0,canvas.width,canvas.height);  
+        imagePixels = getpixelamount(0,0,0);
+        // console.log(imagePixels)
+    }
+
+    context.strokeStyle = "#0C4160"
+    context.lineJoin = "round"
+    context.lineWidth = 5
+
+    canvas.addEventListener("touchstart", function (e) 
+    {
+        var touch = e.touches[0]
+        var mouseEvent = new MouseEvent("mousedown", 
+        {
+            clientX: touch.clientX,
+            clientY: touch.clientY,
+        })
+        canvas.dispatchEvent(mouseEvent)
+        pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+        // colour = getpixelcolour(clientX,clientY);
+    })
+
+    canvas.addEventListener("touchmove", function (e) 
+    {
+    var touch = e.touches[0]
+    var mouseEvent = new MouseEvent("mousemove", 
+    {
+    clientX: touch.clientX,
+    clientY: touch.clientY,
+    })
+    canvas.dispatchEvent(mouseEvent)
+    pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+    colour = getpixelcolour(clientX,clientY);
+    // pixelAmount = getpixelamount(12, 65, 96);
+    })
+
+    canvas.addEventListener("touchend", function (e) 
+    {
+    var mouseEvent = new MouseEvent("mouseup")
+    canvas.dispatchEvent(mouseEvent)
+    pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+    // colour = getpixelcolour(clientX,clientY)
+    // finalPixelAmount = pixelAmount
+    })
+
+    $('#canvas').mousedown(function (e) 
+    {
+    paint = true
+    addClick(e.pageX - this.offsetLeft, e.pageY - this.offsetTop, false)
+    pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+    colour = getpixelcolour(e.pageX - this.offsetLeft,e.pageY - this.offsetTop)
+    // console.log(getpixelamount(12, 65, 96))
+    drawCanvas()
+    })
+
+    $('#canvas').mousemove(function (e) 
+    {
+    if (paint) 
+    {
+    addClick(e.pageX - this.offsetLeft, e.pageY - this.offsetTop, true)
+    pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+    colour = getpixelcolour(e.pageX - this.offsetLeft,e.pageY - this.offsetTop)
+    pixelAmount = getpixelamount(12, 65, 96)
+    drawCanvas()
+    }
+    })
+
+    $('#canvas').mouseup(function (e) {
+    paint = false
+    pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+    colour = getpixelcolour(e.pageX - this.offsetLeft,e.pageY - this.offsetTop)
+    finalPixelAmount = pixelAmount
+    drawCanvas()
+    })
+
+    $('#canvas').mouseleave(function (e) {
+      paint = false
+      if (finalPixelAmount / imagePixels > 0.02) 
+      {
+        taskComplete = true;
+      }
+      else {
+        taskComplete = false;
+      }
+    })
+
+}
+
+function addClick(x, y, dragging) 
+{
+    clickX.push(x)
+    clickY.push(y)
+    clickDrag.push(dragging)
+}
+
+function getpixelcolour(x, y) 
+{
+  var index = ((y * (pixels.width * 4)) + (x * 4));
+  return {
+    r: pixels.data[index],
+    g: pixels.data[index + 1],
+    b: pixels.data[index + 2],
+    a: pixels.data[index + 3]
+  };
+}
+
+function getpixelamount(r, g, b) {
+  pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+  var all = pixels.data.length;
+  var amount = 0;
+  for (i = 0; i < all; i += 4) {
+    if (pixels.data[i] === r &&
+        pixels.data[i + 1] === g &&
+        pixels.data[i + 2] === b) {
+      amount++;
+    }
+  }
+  return amount;
+};
+
+
+function clearCanvas(picture,sameRound) 
+{
+    context.clearRect(0, 0, canvas.width, canvas.height)
+    background = new Image();
+    background.src = picture;
+    background.onload = function(){
+        context.drawImage(background,0,0,canvas.width,canvas.height);   
+    }
+    if (sameRound){
+      counter = 500;
+    }
+    else {
+      counter = new_counter;
+    }
+}
+
+function resetCanvas(picture,sameRound) 
+{
+    clickX = []
+    clickY = []
+    clickDrag = []
+    clearCanvas(picture,sameRound)
+    drawCanvas()
+}
+
+
+function drawCanvas() {
+    if (colour.a < 255) {
+      counter--;
+      if (counter < 0){
+        counter = 0
+      }
+    }
+    for(let i=0; i<clickX.length; i++) {
+      context.beginPath()
+      if (clickDrag[i] && i) {
+          context.moveTo(clickX[i - 1], clickY[i - 1])
+      } 
+      else {
+          context.moveTo(clickX[i] - 1, clickY[i])
+      }
+      context.lineTo(clickX[i], clickY[i])
+      context.closePath()
+      context.stroke()
+    }   
+}
+
+//---------------------------------------------------------LOGIC FOR CANVAS-------------------------------------------------------------
+
+
+var modal = document.getElementById("retry");
+
+var next_btn = document.getElementById("next");
+
+// modal button
+var try_again = document.getElementById("try_again");
+
+var clear = document.getElementById("clear");
+
+var score = document.getElementById('counter-display');
+
+
+
+$(document).ready(function($)
+{
+      startCanvas("static/images/Picture1.png")
+      finalPixelAmount = 0
+      // imagePixels = getpixelamount(0,0,0);
+      // console.log(imagePixels)
+      // console.log(getpixelamount(12, 65, 96))
+})
+
+// update score
+function scoreKeeper()
+{
+    score.innerHTML = 'Round 1 : ' + 'Points: ' + counter;
+  if (background.src.includes("Picture3")){
+    score.innerHTML = 'Round 2 : ' + 'Points: ' + counter;
+  }
+  if (background.src.includes("Picture4")){
+    score.innerHTML = 'Round 3 : ' + 'Points: ' + counter;
+  }
+
+}
+addEventListener('mousemove', scoreKeeper, false);
+addEventListener('mousemove', GameOver, false);
+
+function GameOver(){
+
+  if (counter == 0)
+  {
+    document.querySelector(".modal-content p").innerHTML = "Game Over"
+    modal.style.display = "block"
+    // console.log("Game Dead")
+    try_again.onclick = function() 
+    {
+      modal.style.display = "none";
+      if (background.src.includes("Picture1"))
+      {
+        resetCanvas("static/images/Picture1.png",true)
+      }
+      else if (background.src.includes("Picture3"))
+      {
+        // console.log("3")
+        resetCanvas("static/images/Picture3.png",false)
+      }
+      else if (background.src.includes("Picture4"))
+      {
+        // console.log("3")
+        resetCanvas("static/images/Picture4.png",false)
+      }
+      counter = 500;
+      // console.log(counter)
+    }
+  }
+}
+
+// depending on score move on to the next round
+next_btn.onclick = function() 
+{
+  if (counter >= 450 && background.src.includes("Picture1") && taskComplete) 
+  {
+    new_counter = counter;
+    resetCanvas("static/images/Picture3.png",false);
+    finalPixelAmount = 0;
+    console.log(taskComplete);
+  }
+
+  else if (taskComplete == false){
+    document.querySelector(".modal-content p").innerHTML = "Drawing Incomplete";
+    modal.style.display = "block";
+  }
+
+  else if (counter < 450 && background.src.includes("Picture1"))
+  {
+    // console.log("Too less points")
+    modal.style.display = "block";
+  }
+
+  else if (counter >= 300 && background.src.includes("Picture3") && taskComplete) 
+  {
+    new_counter = counter;
+    resetCanvas("static/images/Picture4.png",false);
+    finalPixelAmount = 0;
+    console.log(taskComplete);
+    document.querySelector("#next").innerHTML = "Done"
+  }
+
+  else if ((counter < 300 && background.src.includes("Picture3"))){
+    // new_counter = counter;
+    // console.log("Too less points")
+    modal.style.display = "block";
+  }
+
+  else if (counter >= 200 && background.src.includes("Picture4") && taskComplete) 
+  {
+    new_counter = counter;
+    document.querySelector(".modal-content p").innerHTML = "You have completed the Drawing Task ! Here is your score : " + new_counter;
+    modal.style.display = "block";
+
+    next_btn.setAttribute('type','submit')
+    var form = document.getElementById("practice")
+    var input = document.getElementById("score")
+    form.addEventListener('submit', function(e){
+    input.value = new_counter      
+    form.submit()
+    });
+    console.log(input.value)
+    try_again.onclick = function() 
+    {
+      modal.style.display = "none";
+      resetCanvas("static/images/Picture1.png",true)
+    }
+  }
+
+  else {
+    modal.style.display = "block";
+  }
+
+}
+// depending on image reset to the image for that round
+clear.onclick = function()
+{
+  if (background.src.includes("Picture1")){
+    resetCanvas("static/images/Picture1.png",true)
+  }
+  else if (background.src.includes("Picture3")){
+    // console.log("3")
+    resetCanvas("static/images/Picture3.png",false)
+  }
+  else if (background.src.includes("Picture4")){
+    // console.log("3")
+    resetCanvas("static/images/Picture4.png",false)
+  }
+}
+
+try_again.onclick = function() 
+{
+  modal.style.display = "none";
+  if (background.src.includes("Picture1"))
+  {
+    resetCanvas("static/images/Picture1.png",true);
+  }
+  if (background.src.includes("Picture3"))
+  {
+    console.log(new_counter)
+    resetCanvas("static/images/Picture3.png",false);
+  }
+  if (background.src.includes("Picture4"))
+  {
+    console.log(new_counter)
+    resetCanvas("static/images/Picture4.png",false);
+  }
+}
+
+
+
+// console.log(finalPixelAmount)
+
+// function pixelthreshold() {
+//   if (finalPixelAmount / imagePixels > 0.01) 
+//   {
+//     console.log("For alert ",finalPixelAmount)
+//     console.log('you got it!');
+//   }
+// };
+
+  </script>
+{% endblock %}

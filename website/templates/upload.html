@@ -1,0 +1,73 @@
+{% extends "base.html" %} <!--use the base template-->
+{% block title %} Handwriting Task {% endblock %} <!--overwrite title-->
+
+{% block content %}
+<div class="main-container" style="text-align: center;">
+    <h3 class="title" style="padding-bottom: 0.5%;">Upload the image of an spiral drawing like the example: </h3>
+    <form method="POST" action="/upload">
+        <button type="submit" name="startSensor" class="btn btn-dark" id="sensor_btn" value="True">Start Task</button>
+    </form>
+    <div id="myModal" class="modal" style="background-color: rgb(0,0,0); background-color: rgba(0,0,0,0.4); ">
+        <div class="modal-content">
+            <p>Sensor has started collecting data..</p>
+            <form method="POST" action="/upload">
+                <input type="hidden" name="endSensor" value="False">
+                <button type="submit" name="endSensor" class="btn btn-dark" id="end_sensor">End Task</button>
+            </form>
+        </div>
+    </div>
+
+    <br />
+    <form id="container" enctype="multipart/form-data" method="POST">
+        <div class="form-group">
+            <div class="row justify-content-center" style="display: flex;">
+                <div class="file">
+                    <input type="file" class="file_input form-control" name="image_upload" id="image_upload"
+                        style="margin-right: 0px;border-bottom-width: 1px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;width: 313.333334px;height: 31.333334px;padding-right: 0px; display: inline;">
+                        <button type="submit" class="button btn btn-dark" id="submit_btn" name="submit_btn"
+                    onclick="form.submit()" style="display: inline;height: 31.333334px;padding-top: 3px;margin-left: 3px;">Upload</button>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-lg-6">
+
+                    <img src="data:image/png;base64,{{ img_string }}" id="img_url" width="350" height="350" />
+                </div>
+                <div class="col-lg-6">
+                    <img src="static/images/spiral2.png" width="350" height="350" />
+                </div>
+            </div>
+            <!-- <br />
+            <div>
+                <button type="submit" class="button btn btn-dark" id="submit_btn" name="submit_btn"
+                    onclick="form.submit()">Upload</button>
+            </div> -->
+    </form>
+    <!-- <label>PD results: {{ result }}</label> -->
+</div>
+
+<script>
+    var onSensor = false;
+
+
+    $(".sensor_btn").click(function () {
+        onSensor = true;
+    });
+
+    var modal = document.getElementById("myModal");
+
+    var btn = document.getElementById("sensor_btn");
+
+    var end_sensor = document.getElementById("end_sensor");
+
+    btn.onclick = function () {
+        modal.style.display = "block";
+    }
+
+    end_sensor.onclick = function () {
+        modal.style.display = "none";
+    }
+
+</script>
+{% endblock %}

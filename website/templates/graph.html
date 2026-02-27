@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class ="container">
+    <canvas id="acxChart" width="900" height="500"></canvas>
+    <canvas id="acyChart" width="900" height="500"></canvas>
+    <canvas id="aczChart" width="900" height="500"></canvas>
+    <canvas id="gyxChart" width="900" height="500"></canvas>
+    <canvas id="gyyChart" width="900" height="500"></canvas>
+    <canvas id="gyzChart" width="900" height="500"></canvas>
+    <br>
+    <div>
+        <form action="/downloadCSV" method="POST">
+            <button type="submit" name="myButton" class="btn btn-outline-dark">Download CSV</button>
+        </form>
+    </div>
+</div>
+<script>
+    var ctx = document.getElementById("acxChart").getContext("2d");
+    var acxChart = new Chart(ctx,
+        {
+            type: "line",
+            data: {
+                labels: {{ labels | safe}},
+    datasets: [
+        {
+            label: "AcX",
+            data: {{ labAcX | safe}},
+        fill: false,
+        borderColor: "rgb(75,192,192)",
+        lineTension: 0.1
+            }]
+        },
+    options: {
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                        text: 'Time ms'
+                }
+
+            },
+            y: {
+                title: {
+                    display: true,
+                        text: 'Acceleration g'
+                },
+                beginAtZero: true
+
+            }
+        }
+    }
+    });
+    var ctx = document.getElementById("acyChart").getContext("2d");
+    var acyChart = new Chart(ctx,
+        {
+            type: "line",
+            data: {
+                labels: {{ labels | safe}},
+    datasets: [
+        {
+            label: "AcY",
+            data: {{ labAcY | safe}},
+        fill: false,
+        borderColor: "rgb(75,192,192)",
+        lineTension: 0.1
+            }]
+        },
+    options: {
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                        text: 'Time ms'
+                }
+
+            },
+            y: {
+                title: {
+                    display: true,
+                        text: 'Acceleration g'
+                },
+                beginAtZero: true
+            }
+        }
+    }
+    });
+    var ctx = document.getElementById("aczChart").getContext("2d");
+    var aczChart = new Chart(ctx,
+        {
+            type: "line",
+            data: {
+                labels: {{ labels | safe}},
+    datasets: [
+        {
+            label: "AcZ",
+            data: {{ labAcZ | safe}},
+        fill: false,
+        borderColor: "rgb(75,192,192)",
+        lineTension: 0.1
+            }]
+        },
+    options: {
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                        text: 'Time ms'
+                }
+
+            },
+            y: {
+                title: {
+                    display: true,
+                        text: 'Acceleration g'
+                },
+                beginAtZero: true
+            }
+        }
+    }
+    });
+    var ctx = document.getElementById("gyxChart").getContext("2d");
+    var gyxChart = new Chart(ctx,
+        {
+            type: "line",
+            data: {
+                labels: {{ labels | safe}},
+    datasets: [
+        {
+            label: "GyX",
+            data: {{ labGyX | safe}},
+        fill: false,
+        borderColor: "rgb(75,192,192)",
+        lineTension: 0.1
+            }]
+        },
+    options: {
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                        text: 'Time ms'
+                }
+
+            },
+            y: {
+                title: {
+                    display: true,
+                        text: 'Gyro °/sec'
+                },
+                beginAtZero: true
+            }
+        }
+    }
+    });
+    var ctx = document.getElementById("gyyChart").getContext("2d");
+    var gyyChart = new Chart(ctx,
+        {
+            type: "line",
+            data: {
+                labels: {{ labels | safe}},
+    datasets: [
+        {
+            label: "GyY",
+            data: {{ labGyY | safe}},
+        fill: false,
+        borderColor: "rgb(75,192,192)",
+        lineTension: 0.1
+            }]
+        },
+    options: {
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                        text: 'Time ms'
+                }
+
+            },
+            y: {
+                title: {
+                    display: true,
+                        text: 'Gyro °/sec'
+                },
+                beginAtZero: true
+            }
+        }
+    }
+    });
+    var ctx = document.getElementById("gyzChart").getContext("2d");
+    var gyzChart = new Chart(ctx,
+        {
+            type: "line",
+            data: {
+                labels: {{ labels | safe}},
+    datasets: [
+        {
+            label: "GyZ",
+            data: {{ labGyZ | safe}},
+        fill: false,
+        borderColor: "rgb(75,192,192)",
+        lineTension: 0.1
+            }]
+        },
+    options: {
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                        text: 'Time ms'
+                }
+
+            },
+            y: {
+                title: {
+                    display: true,
+                        text: 'Gyro °/sec'
+                },
+                beginAtZero: true
+            }
+        }
+    }
+    });
+
+</script>
+</body>
+{% endblock %}

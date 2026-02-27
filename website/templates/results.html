@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<div class="container text-center" style="font-family: 'Poppins', sans-serif;">
+    <div>
+        <h3 class="display-2">Here is your result from the test</h3>
+    </div>
+    <br>
+    <div>
+        <p class="display-3">{{ result }}</p>
+    </br>
+    {% if result == "healthy" %}
+    <p>You are healthy. However, please do continue taking the test according to your routine to detect for early signs of Parkinson's Disease if any. </p>
+    {% elif result == "early" %}
+    <p>You have displayed slight tremor in your hands and subtle signs of micrographia while completing the task.</p>
+    {% elif result == "mid" %}
+    <p>You have displayed tremor in your hands and signs of micrographia while completing the task.</p>
+    {% elif result == "advanced" %}
+    <p>You have displayed intense tremor in your hands and signs of advanaced micrographia while completing the task.</p>
+    {% endif %}
+    </div>
+    <br/>
+    <div>
+        <button class="btn btn-secondary btn-lg" onclick="location.href='/draw'">Back To Draw</button>
+    </div>
+</div>
+{% endblock %}

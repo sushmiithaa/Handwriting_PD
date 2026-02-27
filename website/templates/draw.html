@@ -1,0 +1,39 @@
+{% extends "base.html" %} <!--use the base template-->
+{% block title %} Handwriting Task {% endblock %} <!--overwrite title-->
+
+{% block content %} 
+<body class="lock-screen">
+<div class="main-container row" style="text-align: center;">
+<!-- <h1 class="title" >Trace the spiral: </h1> -->
+<form id="draw" method="POST" style="margin: auto;">
+<h1 class="title" >Trace the spiral: </h1>
+<div id="container">
+  <canvas id="canvas" width="400" height="400" name = "javascript_data" style = "border-style: solid;"></canvas>
+</div>
+<div>
+    <button type="submit" class="button btn btn-dark" id="submit_btn" name="submit_btn">Submit</button>
+    <input type="hidden" name="jsvar" id="jsvar" value="" />
+    <!-- <button type="button" class="button btn btn-dark" id="erase">Erase</button> -->
+    <button type="button" class="button btn btn-dark" onclick="resetCanvas()">Clear</button>
+</div>
+  </form>
+  <!-- <div>
+    <label>PD results: {{ result }}</label>
+  </div> -->
+</div>  
+</body>
+<script type="text/javascript" src="{{ url_for('static', filename='index.js') }}"></script> 
+<script>
+    $(document).ready(function($){
+      startCanvas()
+      var pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      console.log(pixels)
+    })
+      var form = document.getElementById("draw")
+      var input = document.getElementById("jsvar")
+      form.addEventListener('submit', function(e){
+      input.value = document.getElementById("canvas").toDataURL()      
+      form.submit()
+      });
+  </script>
+{% endblock %}
